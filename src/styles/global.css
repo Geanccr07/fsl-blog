@@ -265,8 +265,31 @@ body.menu-aberto .theme-toggle {
   visibility: hidden;
 }
 
-.tem-menu-lateral header nav > a {
+.tem-menu-lateral header nav > a:not(.header-logo) {
   display: none;
+}
+
+header .header-logo {
+  padding: 0;
+}
+
+header .header-logo::after {
+  content: none;
+}
+
+.header-logo img {
+  display: block;
+  width: auto;
+  height: 36px;
+}
+
+.header-logo .logo-escuro,
+:root.dark .header-logo .logo-claro {
+  display: none;
+}
+
+:root.dark .header-logo .logo-escuro {
+  display: block;
 }
 
 .tem-menu-lateral .menu-toggle {
@@ -313,7 +336,7 @@ body.menu-aberto .theme-toggle {
 }
 
 .footer-brand { display: flex; flex-direction: column; gap: 1rem; }
-.footer-logo { color: var(--white); font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; }
+.footer-logo { display: block; align-self: flex-start; width: auto; height: 36px; }
 .footer-tagline { line-height: 1.6; max-width: 340px; color: var(--texto-footer); }
 .footer-nav, .footer-social { display: flex; flex-direction: column; gap: 0.8rem; }
 

@@ -86,6 +86,9 @@ const articleCountByAuthor = posts.reduce((acc, post) => {
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Blog First Step Lab | LinkedIn, Currículo e Carreira</title>
 
     <meta
@@ -121,7 +124,7 @@ const articleCountByAuthor = posts.reduce((acc, post) => {
 
     <meta
      property="og:image"
-     content = "https://blog.firststeplab.com.br/og-default.jpg"
+     content = "https://blog.firststeplab.com.br/og-fsl.jpg"
     />
 
     <script is:inline src="/menu.js" defer></script>
@@ -136,6 +139,7 @@ const articleCountByAuthor = posts.reduce((acc, post) => {
 
     <header>
       <nav class="container">
+        <a href="/" class="header-logo"><img class="logo-claro" src="/marca/fsl-horizontal-fundo-claro.svg" width="451" height="100" alt="First Step Lab" /><img class="logo-escuro" src="/marca/fsl-horizontal-fundo-escuro.svg" width="451" height="100" alt="First Step Lab" /></a>
         <a href="https://firststeplab.com.br/">Início</a>
         <a href="https://firststeplab.com.br/sobre/">Sobre</a>
         <a href="/" class="active">Blog</a>
@@ -273,7 +277,7 @@ const articleCountByAuthor = posts.reduce((acc, post) => {
 </main> <footer class="footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <span class="footer-logo">First Step Lab</span>
+      <img class="footer-logo" src="/marca/fsl-horizontal-fundo-escuro.svg" width="451" height="100" alt="First Step Lab" />
       <p class="footer-tagline">O caminho mais curto para conseguir sua próxima vaga de emprego</p>
     </div>
     

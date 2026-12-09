@@ -54,7 +54,7 @@ const pageTitle = post.data.seoTitle || post.data.title;
 
 const ogImage = post.data.image
   ? `https://blog.firststeplab.com.br${post.data.image}`
-  : "https://blog.firststeplab.com.br/og-default.jpg";
+  : "https://blog.firststeplab.com.br/og-fsl.jpg";
 
 const authorKey = post.data.author || "Gean Carlos";
 
@@ -116,6 +116,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     content="width=device-width, initial-scale=1.0"
   />
 
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <title>{pageTitle}</title>
 
   <meta
@@ -196,7 +199,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     publisher: {
       "@type": "Organization",
-      name: "First Step Lab"
+      name: "First Step Lab",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://blog.firststeplab.com.br/marca/fsl-icone-512.png"
+      }
     },
 
     datePublished: post.data.date,
@@ -240,6 +247,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header>
   <nav class="container">
+    <a href="/" class="header-logo"><img class="logo-claro" src="/marca/fsl-horizontal-fundo-claro.svg" width="451" height="100" alt="First Step Lab" /><img class="logo-escuro" src="/marca/fsl-horizontal-fundo-escuro.svg" width="451" height="100" alt="First Step Lab" /></a>
     <a href="https://firststeplab.com.br/">Início</a>
     <a href="https://firststeplab.com.br/sobre/">Sobre</a>
     <a href="/" class="active">Blog</a>
@@ -421,7 +429,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </main> <footer class="footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <span class="footer-logo">First Step Lab</span>
+      <img class="footer-logo" src="/marca/fsl-horizontal-fundo-escuro.svg" width="451" height="100" alt="First Step Lab" />
       <p class="footer-tagline">O caminho mais curto para conseguir sua próxima vaga de emprego</p>
     </div>
     
