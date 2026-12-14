@@ -1,0 +1,171 @@
+---
+import '@fontsource-variable/rethink-sans';
+import '../styles/fsl.css';
+import { MEMBROS, MOMENTOS, GRUPO_WHATSAPP } from '../config/comunidade';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  ogType?: 'website' | 'article';
+  ogTitle?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  campanha?: string;
+  barraFixa?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogType = 'website',
+  ogTitle = title,
+  ogImage = 'https://blog.firststeplab.com.br/og-fsl.jpg',
+  noindex = false,
+  campanha = 'blog',
+  barraFixa = false,
+} = Astro.props;
+---
+
+<html lang="pt-BR">
+<head>
+  <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KNKLK2J8');</script>
+  <script is:inline>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  <meta property="og:type" content={ogType} />
+  <meta property="og:site_name" content="First Step Lab" />
+  <meta property="og:title" content={ogTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={ogTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <link rel="alternate" type="application/rss+xml" title="Blog First Step Lab" href="/rss.xml" />
+  <slot name="head" />
+  <script is:inline src="/menu.js" defer></script>
+</head>
+
+<body data-campanha={campanha}>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNKLK2J8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <header class="topo">
+    <nav class="container topo-nav">
+      <a href="/" class="header-logo"><img class="logo-claro" src="/marca/fsl-horizontal-fundo-claro.svg" width="451" height="100" alt="First Step Lab" /><img class="logo-escuro" src="/marca/fsl-horizontal-fundo-escuro.svg" width="451" height="100" alt="First Step Lab" /></a>
+      <a href="https://firststeplab.com.br/">Início</a>
+      <a href="https://firststeplab.com.br/sobre/">Sobre</a>
+      <a href="/" class="active">Blog</a>
+      <a href="https://firststeplab.com.br/quero-ser-mentor/">Quero ser mentor</a>
+      <a href="https://firststeplab.com.br/recrutadores/" class="nav-destaque">Para Recrutadores</a>
+      <button type="button" class="btn btn-laranja btn-topo" data-abrir-comunidade data-cta="cabecalho">Entrar na comunidade</button>
+    </nav>
+    <slot name="topo" />
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img class="footer-logo" src="/marca/fsl-horizontal-fundo-escuro.svg" width="451" height="100" alt="First Step Lab" />
+        <p class="footer-tagline">O caminho mais curto para conseguir sua próxima vaga de emprego</p>
+      </div>
+      <div class="footer-nav">
+        <h3>Navegação</h3>
+        <a href="https://firststeplab.com.br/">Home</a>
+        <a href="https://firststeplab.com.br/sobre/">Sobre</a>
+        <a href="https://blog.firststeplab.com.br/">Blog</a>
+        <a href="https://firststeplab.com.br/quero-ser-mentor/">Quero ser mentor</a>
+        <a href="https://firststeplab.com.br/recrutadores/" class="footer-destaque">Para Recrutadores</a>
+      </div>
+      <div class="footer-social">
+        <h3>Contato</h3>
+        <a href="https://www.linkedin.com/company/first-step-lab" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/firststep.lab/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/5542988071146?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20FSL%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="whats-highlight">Falar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 First Step Lab. Todos os direitos reservados.</p>
+      <div class="footer-legal">
+        <a href="https://firststeplab.com.br/politica-de-privacidade/">Privacidade</a>
+        <a href="https://firststeplab.com.br/termos-de-uso/">Termos de Uso</a>
+      </div>
+    </div>
+  </footer>
+
+  {barraFixa && (
+    <div class="barra-comunidade" id="barraComunidade" hidden>
+      <p><strong>Faça parte da comunidade gratuita</strong><span>Junte-se a mais de {MEMBROS} membros</span></p>
+      <button type="button" class="btn btn-laranja" data-abrir-comunidade data-cta="barra-fixa">Entrar</button>
+      <button type="button" class="barra-fechar" id="barraFechar" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+  )}
+
+  <dialog class="janela" id="janelaComunidade" aria-labelledby="janelaTitulo">
+    <button type="button" class="janela-fechar" data-fechar-janela aria-label="Fechar">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    <div class="janela-passo" id="janelaForm">
+      <h2 id="janelaTitulo">Faça parte da nossa comunidade gratuita</h2>
+      <p class="janela-apoio">Junte-se a mais de {MEMBROS} membros.</p>
+      <form class="form-comunidade form-janela" novalidate>
+        <label>Nome<input type="text" name="nome" placeholder="Seu nome" autocomplete="name" maxlength="120" required /></label>
+        <label>E-mail<input type="email" name="email" placeholder="voce@email.com" autocomplete="email" maxlength="160" required /></label>
+        <label>WhatsApp<input type="tel" name="whatsapp" inputmode="numeric" maxlength="15" placeholder="(11) 98765-4321" autocomplete="tel-national" required /></label>
+        <label>Como você define seu momento profissional hoje?
+          <select name="momento" required>
+            <option value="">Selecione</option>
+            {MOMENTOS.map((m) => <option value={m}>{m}</option>)}
+          </select>
+        </label>
+        <label class="campo-oculto" aria-hidden="true">Empresa<input type="text" name="empresa" tabindex="-1" autocomplete="off" /></label>
+        <p class="form-erro" role="alert" hidden></p>
+        <button type="submit" class="btn btn-laranja btn-largo">Entrar na comunidade</button>
+      </form>
+      <p class="janela-legal">Ao entrar, você concorda com a <a href="https://firststeplab.com.br/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+    </div>
+    <div class="janela-passo janela-ok" id="janelaOk" hidden>
+      <span class="janela-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+      <h2>Cadastro feito!</h2>
+      <p>Agora entra no nosso grupo de Networking no WhatsApp, que é onde a comunidade troca dúvida, interage com os mentores e fica sabendo das novidades. Também mandamos um e-mail pra você com tudo o que tem na FSL.</p>
+      <a href={GRUPO_WHATSAPP} target="_blank" rel="noopener" class="btn btn-laranja btn-largo" id="janelaGrupo">Acessar grupo da comunidade</a>
+      <button type="button" class="janela-fechar-texto" data-fechar-janela>Fechar</button>
+    </div>
+  </dialog>
+
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Mudar tema">
+    <svg class="id-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    <svg class="id-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+  </button>
+
+  <script src="../scripts/comunidade.ts"></script>
+</body>
+</html>

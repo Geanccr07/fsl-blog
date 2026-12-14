@@ -39,7 +39,7 @@ A segunda é comportamental: "Conte sobre uma situação em que você precisou l
 
 O jeito como você agiu no passado é o melhor indicador que o recrutador tem de como você vai agir na vaga. Por isso essas perguntas quase sempre começam com "conte sobre uma vez em que", "me dê um exemplo de" ou "descreva uma situação em que". Quando ouvir essas expressões, entenda que o recrutador está pedindo uma história com fatos.
 
-Esse tipo de pergunta aparece tanto na conversa com o RH quanto na conversa com o gestor da área, com pesos diferentes. O RH costuma usar para avaliar comportamento e fit com a cultura. O gestor usa para checar se você já resolveu, na prática, os problemas que a área dele tem hoje. Se o seu processo seletivo tem as duas etapas, entenda [o que muda entre a entrevista com RH e a entrevista com o gestor](/entrevista-com-rh-x-entrevista-com-gestor) para calibrar a mesma história para cada conversa.
+Esse tipo de pergunta aparece tanto na conversa com o RH quanto na conversa com o gestor da área, com pesos diferentes. O RH costuma usar para avaliar comportamento e fit com a cultura. O gestor usa para checar se você já resolveu, na prática, os problemas que a área dele tem hoje. Se o seu processo seletivo tem as duas etapas, entenda [o que muda entre a entrevista com RH e a entrevista com o gestor](/entrevista-com-rh-x-entrevista-com-gestor/) para calibrar a mesma história para cada conversa.
 
 ## Pergunta comportamental e pergunta situacional: qual a diferença
 
@@ -85,7 +85,7 @@ Perceba: a resposta mostra o contexto, o desafio, o que a pessoa fez e o resulta
 
 Minha dica: sempre que possível, fale sobre situações reais e destaque a sua ação. A empresa está avaliando você para a vaga, então a parte mais importante da história é a que começa com "eu fiz". E foque em resultados, com dados e números quando tiver. "Reduzimos os atrasos" informa pouco. "Os atrasos caíram de quatro por mês para um" prova o que você está dizendo.
 
-Quando a pergunta é sobre uma falha ou um erro seu, a estrutura muda um pouco, porque o recrutador se interessa mais pelo que você aprendeu do que pelo resultado em si. Para esse caso específico, veja [como responder "me fale sobre uma falha sua" na entrevista](/falha-na-entrevista).
+Quando a pergunta é sobre uma falha ou um erro seu, a estrutura muda um pouco, porque o recrutador se interessa mais pelo que você aprendeu do que pelo resultado em si. Para esse caso específico, veja [como responder "me fale sobre uma falha sua" na entrevista](/falha-na-entrevista/).
 
 ## Como montar seu banco de histórias antes da entrevista
 
@@ -93,7 +93,7 @@ Lembrar de uma boa história com o recrutador esperando a resposta é difícil p
 
 Uma mesma história costuma servir para mais de uma pergunta. Aquele projeto em que o prazo foi cortado pela metade pode responder sobre pressão, sobre organização e sobre trabalho em equipe, dependendo da parte que você destaca. Com quatro histórias bem preparadas, você cobre a maioria das perguntas comportamentais de uma entrevista.
 
-Depois, treine em voz alta. A história que parece ótima na cabeça costuma ficar longa demais quando falada. Se passar de dois minutos, corte o contexto, que é onde quase todo mundo se alonga. Essas mesmas histórias também sustentam a sua apresentação pessoal no começo da entrevista, e o artigo sobre [como falar sobre você na entrevista sem parecer que está lendo um roteiro](/como-falar-sobre-voce-na-entrevista) mostra como conectar cada uma delas com a sua trajetória.
+Depois, treine em voz alta. A história que parece ótima na cabeça costuma ficar longa demais quando falada. Se passar de dois minutos, corte o contexto, que é onde quase todo mundo se alonga. Essas mesmas histórias também sustentam a sua apresentação pessoal no começo da entrevista, e o artigo sobre [como falar sobre você na entrevista sem parecer que está lendo um roteiro](/como-falar-sobre-voce-na-entrevista/) mostra como conectar cada uma delas com a sua trajetória.
 
 ## O que responder quando você nunca viveu a situação perguntada
 

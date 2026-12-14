@@ -1,0 +1,18 @@
+---
+import { hrefPagina } from '../lib/posts';
+
+interface Props {
+  atual: number;
+  total: number;
+}
+
+const { atual, total } = Astro.props;
+---
+
+{total > 1 && (
+  <nav class="paginacao" aria-label="Paginação">
+    {atual > 1 ? <a href={hrefPagina(atual - 1)}>← Página anterior</a> : <span></span>}
+    <span class="paginacao-status">Página {atual} de {total}</span>
+    {atual < total ? <a href={hrefPagina(atual + 1)}>Próxima página →</a> : <span></span>}
+  </nav>
+)}

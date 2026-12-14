@@ -1,0 +1,21 @@
+---
+import { contagemPorCategoria, type Post } from '../lib/posts';
+import type { Categoria } from '../config/comunidade';
+
+interface Props {
+  posts: Post[];
+  atual?: Categoria;
+}
+
+const { posts, atual } = Astro.props;
+const categorias = contagemPorCategoria(posts);
+---
+
+<div class="container">
+  <nav class="abas" aria-label="Categorias">
+    <a href="/" aria-current={atual ? undefined : 'page'}>Todos <span>{posts.length}</span></a>
+    {categorias.map((c) => (
+      <a href={`/categoria/${c.id}/`} aria-current={atual === c.id ? 'page' : undefined}>{c.nome} <span>{c.total}</span></a>
+    ))}
+  </nav>
+</div>

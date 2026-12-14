@@ -1,253 +1,56 @@
 ---
-import { getCollection } from 'astro:content';
-import '@fontsource/poppins/400.css';
-import '@fontsource/poppins/500.css';
-import '@fontsource/poppins/600.css';
-import '@fontsource/poppins/700.css';
+import Base from '../../layouts/Base.astro';
+import Abas from '../../components/Abas.astro';
+import CardPost from '../../components/CardPost.astro';
+import FaixaComunidade from '../../components/FaixaComunidade.astro';
+import Paginacao from '../../components/Paginacao.astro';
+import { postsOrdenados, postsDaPagina, totalPaginas, hrefPagina } from '../../lib/posts';
 
-import '../../styles/global.css';
-import '../../styles/blog.css';
-
-// Página 1 vive na raiz ("/"), esse arquivo só gera a página 2 em diante.
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  const totalPages = Math.ceil(posts.length / 9);
-
-  const paths = [];
-  for (let page = 2; page <= totalPages; page++) {
-    paths.push({ params: { page: String(page) } });
-  }
-  return paths;
+  const { postsOrdenados, totalPaginas } = await import('../../lib/posts');
+  const total = totalPaginas((await postsOrdenados()).length);
+  return Array.from({ length: Math.max(0, total - 1) }, (_, i) => ({ params: { page: String(i + 2) } }));
 }
 
-const PAGE_SIZE = 9;
-
-const { page } = Astro.params;
-const currentPage = Number(page);
-
-const posts = (await getCollection('blog'))
-  .sort((a, b) =>
-    new Date(b.data.date).getTime() -
-    new Date(a.data.date).getTime()
-  );
-
-const totalPages = Math.ceil(posts.length / PAGE_SIZE);
-const pagePosts = posts.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
-
-const prevHref = currentPage === 2 ? '/' : `/pagina/${currentPage - 1}/`;
-const nextHref = currentPage < totalPages ? `/pagina/${currentPage + 1}/` : null;
-const canonicalUrl = `https://blog.firststeplab.com.br/pagina/${currentPage}/`;
+const atual = Number(Astro.params.page);
+const posts = await postsOrdenados();
+const total = totalPaginas(posts.length);
+const pagina = postsDaPagina(posts, atual);
+const base = 'https://blog.firststeplab.com.br';
+const url = `${base}/pagina/${atual}/`;
+const meio = Math.min(3, pagina.length);
 ---
 
-<html lang="pt-BR">
-  <head>
+<Base
+  title={`Blog First Step Lab | Página ${atual}`}
+  description="Artigos sobre currículo, LinkedIn, processo seletivo e entrevista de emprego."
+  canonical={url}
+  campanha="blog-paginas"
+>
+  <link slot="head" rel="prev" href={`${base}${hrefPagina(atual - 1)}`} />
+  {atual < total && <link slot="head" rel="next" href={`${base}${hrefPagina(atual + 1)}`} />}
 
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-KNKLK2J8');</script>
-    <!-- End Google Tag Manager -->
+  <section class="container categoria-topo">
+    <p class="trilha"><a href="/">Blog</a> / Página {atual}</p>
+    <h1>Todos os artigos</h1>
+  </section>
 
-    <meta charset="UTF-8" />
+  <Abas posts={posts} />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <section class="container secao-lista lista-inicio">
+    <div class="grade">
+      {pagina.slice(0, meio).map((post) => <CardPost post={post} />)}
+    </div>
+  </section>
 
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>Blog First Step Lab | Página {currentPage}</title>
+  <FaixaComunidade />
 
-    <meta
-      name="description"
-      content="Conteúdos sobre LinkedIn, currículo, carreira e crescimento profissional."
-    />
-
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="prev" href={prevHref === '/' ? 'https://blog.firststeplab.com.br/' : `https://blog.firststeplab.com.br${prevHref}`} />
-    {nextHref && (
-      <link rel="next" href={`https://blog.firststeplab.com.br${nextHref}`} />
+  <section class="container secao-lista">
+    {pagina.length > meio && (
+      <div class="grade">
+        {pagina.slice(meio).map((post) => <CardPost post={post} />)}
+      </div>
     )}
-
-    <meta property="og:type" content="website" />
-
-    <meta
-      property="og:title"
-      content={`Blog | First Step Lab — Página ${currentPage}`}
-    />
-
-    <meta
-      property="og:description"
-      content="Conteúdos sobre LinkedIn, currículo, carreira e crescimento profissional."
-    />
-
-    <meta property="og:url" content={canonicalUrl} />
-
-    <meta
-      property="og:image"
-      content="https://blog.firststeplab.com.br/og-fsl.jpg"
-    />
-
-    <script is:inline src="/menu.js" defer></script>
-  </head>
-
-  <body class="page-blog">
-
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNKLK2J8"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
-
-    <header>
-      <nav class="container">
-        <a href="/" class="header-logo"><img class="logo-claro" src="/marca/fsl-horizontal-fundo-claro.svg" width="451" height="100" alt="First Step Lab" /><img class="logo-escuro" src="/marca/fsl-horizontal-fundo-escuro.svg" width="451" height="100" alt="First Step Lab" /></a>
-        <a href="https://firststeplab.com.br/">Início</a>
-        <a href="https://firststeplab.com.br/sobre/">Sobre</a>
-        <a href="/" class="active">Blog</a>
-        <a href="https://firststeplab.com.br/quero-ser-mentor/">Quero ser mentor</a>
-        <a href="https://firststeplab.com.br/recrutadores/" class="nav-destaque">Para Recrutadores</a>
-      </nav>
-
-    </header>
-
-    <main>
-
-      <section class="blog-hero">
-        <div class="container">
-
-          <h1>Blog da First Step Lab</h1>
-
-          <p>
-            Conteúdos sobre carreira, LinkedIn,
-            currículo, processos seletivos, comunicação e
-            crescimento profissional para encurtar
-            seu caminho até a vaga.
-          </p>
-
-        </div>
-      </section>
-
-      <section>
-        <div class="container">
-
-<div class="blog-grid">
-
-            {
-              pagePosts.map((post) => (
-                <article class="blog-card">
-
-                  <a href={`/${post.id}/`} class="blog-card-image-link">
-                    <img
-                      src={post.data.image}
-                      alt={`Capa do artigo: ${post.data.title}`}
-                      loading="lazy"
-                      width="600"
-                      height="257"
-                    />
-                  </a>
-
-                  <a href={`/${post.id}/`}>
-
-                    <h2>{post.data.title}</h2>
-
-                    <p>{post.data.description}</p>
-
-                  </a>
-
-                  <div class="blog-meta">
-
-                    <span class="blog-date">
-                      {new Date(post.data.date).toLocaleDateString('pt-BR')}
-                    </span>
-
-                    {post.data.tags?.map((tag) => (
-                      <span class="blog-tag">{tag}</span>
-                    ))}
-
-                  </div>
-
-                </article>
-              ))
-            }
-
-          </div>
-
-          <nav class="blog-pagination" aria-label="Navegação de páginas do blog">
-            <a href={prevHref} class="pagination-link pagination-prev">
-              ← Página anterior
-            </a>
-            <span class="pagination-current">Página {currentPage} de {totalPages}</span>
-            {nextHref && (
-              <a href={nextHref} class="pagination-link pagination-next">
-                Próxima página →
-              </a>
-            )}
-          </nav>
-
-        </div>
-      </section>
-
-</main> <footer class="footer">
-  <div class="container footer-grid">
-    <div class="footer-brand">
-      <img class="footer-logo" src="/marca/fsl-horizontal-fundo-escuro.svg" width="451" height="100" alt="First Step Lab" />
-      <p class="footer-tagline">O caminho mais curto para conseguir sua próxima vaga de emprego</p>
-    </div>
-
-    <div class="footer-nav">
-      <h3>Navegação</h3>
-      <a href="https://firststeplab.com.br/">Home</a>
-      <a href="https://firststeplab.com.br/sobre">Sobre</a>
-      <a href="https://blog.firststeplab.com.br/">Blog</a>
-      <a href="https://firststeplab.com.br/quero-ser-mentor">Quero ser mentor</a>
-      <a href="https://firststeplab.com.br/recrutadores/" class="footer-destaque">Para Recrutadores</a>
-    </div>
-
-    <div class="footer-social">
-      <h3>Contato</h3>
-      <a href="https://www.linkedin.com/company/first-step-lab" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.instagram.com/firststep.lab/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://wa.me/5542988071146?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20FSL%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="whats-highlight">Falar no WhatsApp</a>
-    </div>
-  </div>
-
-  <div class="container footer-bottom">
-    <p>© 2026 First Step Lab. Todos os direitos reservados.</p>
-    <div class="footer-legal">
-      <a href="https://firststeplab.com.br/politica-de-privacidade">Privacidade</a>
-      <a href="https://firststeplab.com.br/termos-de-uso">Termos de Uso</a>
-    </div>
-  </div>
-</footer>
-
-  <button id="theme-toggle" class="theme-toggle" aria-label="Mudar tema">
-  <svg class="icon-theme id-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-  <svg class="icon-theme id-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-  </button>
-
-<script is:inline>
-  const getTheme = () => {
-    if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-      return localStorage.getItem('theme');
-    }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  };
-
-  if (getTheme() === 'dark') {
-    document.documentElement.classList.add('dark');
-  } else {
-    document.documentElement.classList.remove('dark');
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    const toggle = document.getElementById('theme-toggle');
-    toggle?.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    });
-  });
-</script>
-
-  </body>
-</html>
+    <Paginacao atual={atual} total={total} />
+  </section>
+</Base>

@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import Abas from '../../components/Abas.astro';
+import CardPost from '../../components/CardPost.astro';
+import FaixaComunidade from '../../components/FaixaComunidade.astro';
+import { CATEGORIAS, MIN_POSTS_INDEXAR_CATEGORIA, type Categoria } from '../../config/comunidade';
+import { postsOrdenados } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const { postsOrdenados } = await import('../../lib/posts');
+  const posts = await postsOrdenados();
+  const usadas = [...new Set(posts.map((p) => p.data.category))];
+  return usadas.map((categoria) => ({ params: { categoria } }));
+}
+
+const categoria = Astro.params.categoria as Categoria;
+const info = CATEGORIAS[categoria];
+const posts = await postsOrdenados();
+const daCategoria = posts.filter((p) => p.data.category === categoria);
+const meio = Math.min(3, daCategoria.length);
+const url = `https://blog.firststeplab.com.br/categoria/${categoria}/`;
+---
+
+<Base
+  title={`${info.titulo} | Blog First Step Lab`}
+  description={info.descricao}
+  canonical={url}
+  noindex={daCategoria.length < MIN_POSTS_INDEXAR_CATEGORIA}
+  campanha={`blog-categoria-${categoria}`}
+>
+  <section class="container categoria-topo">
+    <p class="trilha"><a href="/">Blog</a> / {info.nome}</p>
+    <h1>{info.titulo}</h1>
+    <p>{info.descricao}</p>
+  </section>
+
+  <Abas posts={posts} atual={categoria} />
+
+  <section class="container secao-lista lista-inicio">
+    <div class="grade">
+      {daCategoria.slice(0, meio).map((post) => <CardPost post={post} categoria={false} />)}
+    </div>
+  </section>
+
+  <FaixaComunidade />
+
+  {daCategoria.length > meio && (
+    <section class="container secao-lista">
+      <div class="grade">
+        {daCategoria.slice(meio).map((post) => <CardPost post={post} categoria={false} />)}
+      </div>
+    </section>
+  )}
+</Base>

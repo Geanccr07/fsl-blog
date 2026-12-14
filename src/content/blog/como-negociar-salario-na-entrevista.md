@@ -29,7 +29,7 @@ faq:
 
 Pretensão salarial é o quanto você aceita receber pra exercer determinada função. Se fosse só dizer "quero receber tanto", bastava pegar um valor alto e aleatório e falar na entrevista. Na prática, esse valor sai da sua experiência e aderência ao cargo, do quanto o mercado paga por aquela função e do porte da empresa.
 
-E por que o recrutador pergunta isso? É bem simples, na real. Toda vaga aberta tem um orçamento estipulado pra contratação, que leva em conta a faixa salarial da função e as responsabilidades do cargo. O RH precisa saber cedo se você cabe nesse orçamento, pra não levar o processo até o fim com alguém que vai recusar a proposta. Por isso ela costuma aparecer logo na entrevista com o RH, que avalia coisas bem diferentes da [entrevista com o gestor](/entrevista-com-rh-x-entrevista-com-gestor). Além do número, o recrutador observa se você conhece o seu próprio mercado.
+E por que o recrutador pergunta isso? É bem simples, na real. Toda vaga aberta tem um orçamento estipulado pra contratação, que leva em conta a faixa salarial da função e as responsabilidades do cargo. O RH precisa saber cedo se você cabe nesse orçamento, pra não levar o processo até o fim com alguém que vai recusar a proposta. Por isso ela costuma aparecer logo na entrevista com o RH, que avalia coisas bem diferentes da [entrevista com o gestor](/entrevista-com-rh-x-entrevista-com-gestor/). Além do número, o recrutador observa se você conhece o seu próprio mercado.
 
 ## Como definir sua pretensão salarial antes da entrevista
 
@@ -70,7 +70,7 @@ Em formulário de candidatura, como os da Gupy, o campo de pretensão costuma se
 
 Aqui, não tenha medo e não esconda a verdade. A pergunta serve pra entender se o que você ganha hoje é coerente com a faixa que você informou. Mentir sobre o salário atual é um risco que não compensa: se a informação não bater depois, a confiança vai embora junto com a vaga.
 
-E você pode usar o seu perfil a seu favor. Se você vendeu bem o próprio peixe e o RH já te imagina no cargo, um salário atual bem abaixo da faixa pedida se sustenta pelos resultados que você entregou. Tem muita gente no mercado ganhando menos do que deveria. O que importa é a sua narrativa se sustentar, por isso treine também [como falar sobre você na entrevista de forma natural](/como-falar-sobre-voce-na-entrevista).
+E você pode usar o seu perfil a seu favor. Se você vendeu bem o próprio peixe e o RH já te imagina no cargo, um salário atual bem abaixo da faixa pedida se sustenta pelos resultados que você entregou. Tem muita gente no mercado ganhando menos do que deveria. O que importa é a sua narrativa se sustentar, por isso treine também [como falar sobre você na entrevista de forma natural](/como-falar-sobre-voce-na-entrevista/).
 
 Ao informar o salário atual, inclua os benefícios relevantes, como bônus, PLR e vale-alimentação. Eles fazem parte da sua remuneração.
 
@@ -86,7 +86,7 @@ Se for contrapropor, faça com argumento. Diga que tem interesse na vaga, mostre
 
 Prefira fazer essa conversa por ligação ou chamada, porque o tom de voz ajuda. Depois, confirme por e-mail o que ficou combinado.
 
-Se mesmo assim o valor ficar abaixo do seu mínimo, recuse com educação. Aceitar sem convicção costuma terminar em arrependimento, e [desistir de uma proposta depois de aceitar](/posso-desistir-da-proposta) é bem mais desgastante pra todo mundo.
+Se mesmo assim o valor ficar abaixo do seu mínimo, recuse com educação. Aceitar sem convicção costuma terminar em arrependimento, e [desistir de uma proposta depois de aceitar](/posso-desistir-da-proposta/) é bem mais desgastante pra todo mundo.
 
 ## Benefícios que também entram na negociação
 

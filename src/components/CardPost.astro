@@ -1,0 +1,17 @@
+---
+import { nomeCategoria, metaDoPost, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  categoria?: boolean;
+}
+
+const { post, categoria = true } = Astro.props;
+---
+
+<a href={`/${post.id}/`} class="card">
+  {post.data.image && <img src={post.data.image} alt="" width="640" height="360" loading="lazy" decoding="async" />}
+  {categoria && <span class="rotulo">{nomeCategoria(post.data.category)}</span>}
+  <h3>{post.data.title}</h3>
+  <span class="meta">{metaDoPost(post)}</span>
+</a>

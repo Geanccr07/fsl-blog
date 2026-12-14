@@ -13,6 +13,7 @@ const blog = defineCollection({
     seoTitle: z.string().optional(),
 
     date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
 
     author: z.string().default('Gean Carlos'),
     authorRole: z.string(),
@@ -27,9 +28,6 @@ const blog = defineCollection({
     image: z.string().optional(),
 
     audio_url: z.string().optional(),
-
-    cta_text: z.string().optional(),
-    cta_url: z.string().optional(),
 
     // Seção "Dúvidas frequentes dos leitores", renderizada no fim do artigo
     // com dado estruturado FAQPage (schema.org) pra elegibilidade a rich
