@@ -26,7 +26,6 @@ function abrirJanela(posicao: string) {
   }
   mostrarPasso(false);
   janela.showModal();
-  (janela.querySelector('input[name="nome"]') as HTMLInputElement | null)?.focus();
 }
 
 function mostrarSucesso() {

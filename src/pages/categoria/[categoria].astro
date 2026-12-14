@@ -18,6 +18,7 @@ const info = CATEGORIAS[categoria];
 const posts = await postsOrdenados();
 const daCategoria = posts.filter((p) => p.data.category === categoria);
 const meio = Math.min(3, daCategoria.length);
+const outros = posts.filter((p) => p.data.category !== categoria).slice(0, 3);
 const url = `https://blog.firststeplab.com.br/categoria/${categoria}/`;
 ---
 
@@ -44,10 +45,17 @@ const url = `https://blog.firststeplab.com.br/categoria/${categoria}/`;
 
   <FaixaComunidade />
 
-  {daCategoria.length > meio && (
+  {daCategoria.length > meio ? (
     <section class="container secao-lista">
       <div class="grade">
         {daCategoria.slice(meio).map((post) => <CardPost post={post} categoria={false} />)}
+      </div>
+    </section>
+  ) : (
+    <section class="container secao-lista">
+      <h2 class="titulo-secao">Leia também</h2>
+      <div class="grade">
+        {outros.map((post) => <CardPost post={post} />)}
       </div>
     </section>
   )}

@@ -1629,6 +1629,7 @@ body.com-barra .theme-toggle {
 }
 
 .footer-logo {
+  align-self: flex-start;
   height: 36px;
   width: auto;
 }
