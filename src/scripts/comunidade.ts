@@ -73,9 +73,9 @@ function prepararForm(form: HTMLFormElement) {
   const erro = form.querySelector<HTMLElement>('.form-erro');
   const enviar = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const textoBotao = enviar?.textContent || 'Entrar na comunidade';
-  const origem = form.dataset.cta;
+  const ctaFixo = form.dataset.cta;
   const campo = (nome: string) => form.elements.namedItem(nome) as HTMLInputElement | HTMLSelectElement;
-  const posicao = () => origem || posicaoCta;
+  const posicao = () => ctaFixo || posicaoCta;
 
   const whatsapp = campo('whatsapp') as HTMLInputElement;
   whatsapp.addEventListener('input', () => mascarar(whatsapp));
@@ -102,11 +102,13 @@ function prepararForm(form: HTMLFormElement) {
     const nome = campo('nome').value.trim();
     const email = campo('email').value.trim();
     const numero = apenasNumeros(campo('whatsapp').value);
+    const origem = campo('origem').value;
     const momento = campo('momento').value;
 
     if (!nome) return mostrarErro(campo('nome'), 'Informe seu nome.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return mostrarErro(campo('email'), 'Informe um e-mail válido.');
     if (numero.length !== 11) return mostrarErro(campo('whatsapp'), 'Digite um WhatsApp válido com DDD.');
+    if (!origem) return mostrarErro(campo('origem'), 'Conte pra gente como nos conheceu.');
     if (!momento) return mostrarErro(campo('momento'), 'Selecione seu momento profissional.');
     if (erro) erro.hidden = true;
     form.querySelectorAll('.campo-erro').forEach((c) => c.classList.remove('campo-erro'));
@@ -134,7 +136,7 @@ function prepararForm(form: HTMLFormElement) {
           nome,
           email,
           whatsapp: numero,
-          onde_nos_conheceu: 'Outro',
+          onde_nos_conheceu: origem,
           momento_profissional: momento,
           utm_source: url.get('utm_source') || 'blog',
           utm_medium: url.get('utm_medium') || `cta-${posicao()}`,

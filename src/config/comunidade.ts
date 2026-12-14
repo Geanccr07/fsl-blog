@@ -11,6 +11,8 @@ export const MAIS_LIDOS = [
   'como-negociar-salario-na-entrevista',
 ];
 
+export const ORIGENS = ['LinkedIn', 'Instagram', 'Blog', 'Indicação de amigos', 'Outro'];
+
 export const MOMENTOS = [
   'Estou organizando currículo e LinkedIn',
   'Estou procurando vagas e me candidatando',

@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CardPost from '../components/CardPost.astro';
-import { MEMBROS, MOMENTOS, CATEGORIAS, autorDe, minutosLeitura } from '../config/comunidade';
+import { MEMBROS, MOMENTOS, ORIGENS, CATEGORIAS, autorDe, minutosLeitura } from '../config/comunidade';
 import { postsOrdenados } from '../lib/posts';
 
 export async function getStaticPaths() {
@@ -154,7 +154,13 @@ const atualizado = post.data.updated ?? post.data.date;
         <label>Nome<input type="text" name="nome" placeholder="Seu nome" autocomplete="name" maxlength="120" required /></label>
         <label>E-mail<input type="email" name="email" placeholder="voce@email.com" autocomplete="email" maxlength="160" required /></label>
         <label>WhatsApp<input type="tel" name="whatsapp" inputmode="numeric" maxlength="15" placeholder="(11) 98765-4321" autocomplete="tel-national" required /></label>
-        <label>Seu momento
+        <label>Como nos conheceu?
+          <select name="origem" required>
+            <option value="">Selecione</option>
+            {ORIGENS.map((o) => <option value={o}>{o}</option>)}
+          </select>
+        </label>
+        <label class="campo-momento">Seu momento
           <select name="momento" required>
             <option value="">Selecione</option>
             {MOMENTOS.map((m) => <option value={m}>{m}</option>)}

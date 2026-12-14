@@ -1,7 +1,7 @@
 ---
 import '@fontsource-variable/rethink-sans';
 import '../styles/fsl.css';
-import { MEMBROS, MOMENTOS, GRUPO_WHATSAPP } from '../config/comunidade';
+import { MEMBROS, MOMENTOS, ORIGENS, GRUPO_WHATSAPP } from '../config/comunidade';
 
 interface Props {
   title: string;
@@ -140,6 +140,12 @@ const {
         <label>Nome<input type="text" name="nome" placeholder="Seu nome" autocomplete="name" maxlength="120" required /></label>
         <label>E-mail<input type="email" name="email" placeholder="voce@email.com" autocomplete="email" maxlength="160" required /></label>
         <label>WhatsApp<input type="tel" name="whatsapp" inputmode="numeric" maxlength="15" placeholder="(11) 98765-4321" autocomplete="tel-national" required /></label>
+        <label>Como nos conheceu?
+          <select name="origem" required>
+            <option value="">Selecione</option>
+            {ORIGENS.map((o) => <option value={o}>{o}</option>)}
+          </select>
+        </label>
         <label>Como você define seu momento profissional hoje?
           <select name="momento" required>
             <option value="">Selecione</option>

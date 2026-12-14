@@ -1266,7 +1266,8 @@ body.menu-aberto .barra-comunidade {
 }
 
 .form-faixa .btn,
-.form-faixa .form-erro {
+.form-faixa .form-erro,
+.form-faixa .campo-momento {
   grid-column: 1 / -1;
 }
 
