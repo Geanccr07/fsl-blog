@@ -1823,3 +1823,17 @@ body.com-barra .theme-toggle {
     transition: none;
   }
 }
+
+.vagas-chamada-artigo {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--linha);
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--texto-corpo);
+}
+
+.vagas-chamada-artigo a {
+  color: var(--laranja-escuro);
+  font-weight: 600;
+}

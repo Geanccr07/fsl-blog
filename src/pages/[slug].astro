@@ -126,6 +126,10 @@ const atualizado = post.data.updated ?? post.data.date;
           ))}
         </section>
       )}
+
+      {post.data.category === 'candidatura' && (
+        <p class="vagas-chamada-artigo">Procurando vaga agora? <a href="https://hub.firststeplab.com.br/vagas-abertas">Veja as vagas abertas</a> no portal da First Step Lab e se candidate sem criar conta.</p>
+      )}
     </article>
 
     <aside class="lateral">
