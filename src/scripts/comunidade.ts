@@ -1,4 +1,5 @@
 import { WEBHOOK_CADASTRO } from '../config/comunidade';
+import { carregarTurnstile, obterTokenTurnstile } from './turnstile';
 
 type Camada = Record<string, unknown>;
 const w = window as unknown as { dataLayer: Camada[] };
@@ -80,6 +81,8 @@ function prepararForm(form: HTMLFormElement) {
   const whatsapp = campo('whatsapp') as HTMLInputElement;
   whatsapp.addEventListener('input', () => mascarar(whatsapp));
 
+  form.addEventListener('focusin', () => carregarTurnstile().catch(() => {}), { once: true });
+
   let iniciado = false;
   form.addEventListener('input', () => {
     if (iniciado) return;
@@ -124,6 +127,21 @@ function prepararForm(form: HTMLFormElement) {
       enviar.textContent = 'Enviando...';
     }
 
+    let turnstile_token: string;
+    try {
+      turnstile_token = await obterTokenTurnstile(form, enviar);
+    } catch {
+      if (enviar) {
+        enviar.disabled = false;
+        enviar.textContent = textoBotao;
+      }
+      if (erro) {
+        erro.textContent = 'Não conseguimos confirmar o envio. Atualize a página e tente de novo.';
+        erro.hidden = false;
+      }
+      return;
+    }
+
     const url = new URLSearchParams(window.location.search);
     registrar({ event: 'form_submit', form_name: 'blog', cta_posicao: posicao() });
 
@@ -142,6 +160,7 @@ function prepararForm(form: HTMLFormElement) {
           utm_medium: url.get('utm_medium') || `cta-${posicao()}`,
           utm_campaign: url.get('utm_campaign') || campanha,
           referer: window.location.origin + window.location.pathname,
+          turnstile_token,
         }),
       });
     } catch (falha) {

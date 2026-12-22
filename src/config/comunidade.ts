@@ -2,6 +2,10 @@ export { MEMBROS, AVATARES_CTA, MIN_POSTS_INDEXAR_CATEGORIA } from './membros.mj
 
 export const WEBHOOK_CADASTRO = 'https://n8n.firststeplab.com.br/webhook/868ba4e8-59ca-4000-9863-0b2c2c47c9e5';
 
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAG9BNS9285ZurrW4';
+
+export const TURNSTILE_SITE_KEY_TESTE = '1x00000000000000000000AA';
+
 export const GRUPO_WHATSAPP = 'https://chat.whatsapp.com/BmccVqv9Ka9B1QPeYMJPIX';
 
 export const MAIS_LIDOS = [
