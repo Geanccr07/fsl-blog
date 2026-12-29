@@ -30,11 +30,7 @@ const {
 
 <html lang="pt-BR">
 <head>
-  <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-KNKLK2J8');</script>
+  <script is:inline src="/privacidade/privacidade.js?v=1.0" data-gtm="GTM-KNKLK2J8" defer></script>
   <script is:inline>
     (function () {
       var t = null;
@@ -66,13 +62,10 @@ const {
   <link rel="alternate" type="application/rss+xml" title="Blog First Step Lab" href="/rss.xml" />
   <slot name="head" />
   <script is:inline src="/menu.js" defer></script>
-  <script is:inline src="/origem.js" defer></script>
+  <script is:inline src="/origem.js?v=1.1" defer></script>
 </head>
 
 <body data-campanha={campanha}>
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNKLK2J8"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-
   <header class="topo">
     <nav class="container topo-nav">
       <a href="/" class="header-logo"><img class="logo-claro" src="/marca/fsl-horizontal-fundo-claro.svg" width="451" height="100" alt="First Step Lab" /><img class="logo-escuro" src="/marca/fsl-horizontal-fundo-escuro.svg" width="451" height="100" alt="First Step Lab" /></a>
@@ -118,6 +111,7 @@ const {
       <div class="footer-legal">
         <a href="https://firststeplab.com.br/politica-de-privacidade/">Privacidade</a>
         <a href="https://firststeplab.com.br/termos-de-uso/">Termos de Uso</a>
+        <a href="https://firststeplab.com.br/politica-de-privacidade/#cookies" data-abrir-cookies>Cookies</a>
       </div>
     </div>
   </footer>
