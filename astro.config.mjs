@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
+import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import rehypeTabelaResponsiva from './src/plugins/rehype-tabela-responsiva.mjs';
 import rehypeCtaMeio from './src/plugins/rehype-cta-meio.mjs';
@@ -24,7 +25,15 @@ export default defineConfig({
   site: 'https://blog.firststeplab.com.br',
   trailingSlash: 'always',
   integrations: [sitemap({ filter: indexavel })],
+  compressHTML: true,
   markdown: {
-    rehypePlugins: [rehypeTabelaResponsiva, [rehypeCtaMeio, { membros: MEMBROS, avatares: AVATARES_CTA }]],
+    processor: unified({
+      rehypePlugins: [rehypeTabelaResponsiva, [rehypeCtaMeio, { membros: MEMBROS, avatares: AVATARES_CTA }]],
+    }),
+  },
+  vite: {
+    build: {
+      cssTarget: ['chrome87', 'edge88', 'firefox78', 'safari14', 'ios14'],
+    },
   },
 });
